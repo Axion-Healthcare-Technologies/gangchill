@@ -13,10 +13,10 @@ const prods = [{ t: 'Fresh Fish', d: 'For commercial sourcing and bulk supply in
 const jd = 'M70 560 C 70 430, 330 470, 330 340 C 330 220, 90 250, 130 140 C 160 60, 420 90, 520 40';
 ---
 <Base title="Gangchill – Agriculture & Fisheries Enterprise in Bangladesh" description="Gangchill connects producers and markets across agriculture, AgriTech, fisheries and the Blue Economy in Bangladesh.">
-  <section class="mesh relative min-h-screen overflow-hidden text-white">
+  <section class="mesh relative min-h-[100svh] overflow-hidden text-white">
     <canvas id="flow" class="absolute inset-0 h-full w-full"></canvas>
-    <div class={`relative flex min-h-screen flex-col justify-center pb-36 pt-32 ${wrap}`}>
-      <h1 data-split class="max-w-5xl font-display text-[clamp(3rem,8.5vw,8rem)] font-extrabold leading-[.95] tracking-tight">Connecting Producers to Markets. Building Sustainable Value Chains.</h1>
+    <div class={`relative flex min-h-[100svh] flex-col justify-center pb-36 pt-32 ${wrap}`}>
+      <h1 data-split class="max-w-5xl font-display text-[clamp(2.5rem,8.5vw,8rem)] font-extrabold leading-[.95] tracking-tight">Connecting Producers to Markets. Building Sustainable Value Chains.</h1>
       <p class="rv mt-8 max-w-xl text-lg leading-relaxed text-white/75" style="--d:.9s">Gangchill is a Bangladesh-based agribusiness enterprise strengthening agricultural and fisheries value chains through market connectivity, responsible sourcing and business-driven solutions.</p>
       <div class="rv mt-10 flex flex-wrap gap-3" style="--d:1.05s"><Button href="/what-we-do">Explore Our Business</Button><Button href={partnerHref} variant="ghost">Partner With Us</Button></div>
     </div>
@@ -35,18 +35,18 @@ const jd = 'M70 560 C 70 430, 330 470, 330 340 C 330 220, 90 250, 130 140 C 160 
     </div>
   </section>
 
-  <section id="journey" class="relative min-h-screen overflow-hidden bg-deep py-24 text-white md:h-screen md:py-0">
-    <div class={`grid h-full items-center gap-10 md:grid-cols-2 ${wrap}`}>
+  <section id="journey" class="relative h-[100svh] overflow-hidden bg-deep pb-6 pt-24 text-white md:pt-0">
+    <div class={`grid h-full grid-rows-[auto_1fr] items-center gap-4 md:grid-cols-2 md:grid-rows-1 md:gap-10 ${wrap}`}>
       <div>
-        <p class="mb-6 text-sm text-white/60">From Producers to Markets</p>
+        <p class="mb-3 text-sm text-white/60">From Producers to Markets</p>
         <div class="grid">
           {steps.map((s, i) => (
-            <div class="chap" style="grid-area:1/1"><span class="font-display text-[clamp(5rem,14vw,11rem)] font-extrabold leading-none text-gold/90">{i + 1}</span>
-              <h3 class="mt-2 font-display text-3xl font-extrabold md:text-5xl">{s.title}</h3><p class="mt-4 max-w-md text-lg text-white/70">{s.text}</p></div>
+            <div class="chap" style="grid-area:1/1"><span class="font-display text-[clamp(3.5rem,14vw,11rem)] font-extrabold leading-none text-gold/90">{i + 1}</span>
+              <h3 class="mt-2 font-display text-2xl font-extrabold md:text-5xl">{s.title}</h3><p class="mt-3 max-w-md text-base text-white/70 md:mt-4 md:text-lg">{s.text}</p></div>
           ))}
         </div>
       </div>
-      <svg viewBox="0 0 600 600" class="mx-auto h-[55vh] w-full max-w-xl" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 600 600" class="mx-auto h-full max-h-[55svh] w-full max-w-xl" fill="none" aria-hidden="true">
         <path d={jd} stroke="#fff" stroke-opacity=".15" stroke-width="2" />
         <path id="jpath" d={jd} stroke="#E2A24A" stroke-width="3" stroke-linecap="round" />
         {[0, 1, 2, 3].map(() => <circle class="jn" r="9" cx="-50" cy="-50" />)}
@@ -59,7 +59,7 @@ const jd = 'M70 560 C 70 430, 330 470, 330 340 C 330 220, 90 250, 130 140 C 160 
     <div id="hs-track" class="flex flex-col gap-6 px-6 py-24 md:h-full md:flex-row md:items-center md:gap-8 md:px-[8vw] md:py-0">
       <div class="shrink-0 md:w-[34vw]"><h2 class={h2}>Where We Create Value</h2><p class="mt-6 hidden text-ink/60 md:block">Keep scrolling</p></div>
       {areas.map((a, i) => (
-        <a href={a.href} class="group relative flex min-h-[28rem] shrink-0 flex-col justify-end overflow-hidden bg-gradient-to-b from-brand to-deep p-10 text-white md:h-[70vh] md:w-[42vw]">
+        <a href={a.href} class="group relative flex min-h-[28rem] shrink-0 flex-col justify-end overflow-hidden bg-gradient-to-b from-brand to-deep p-7 text-white md:h-[70vh] md:p-10 md:w-[42vw]">
           <div class="absolute inset-0 opacity-70 transition duration-[1500ms] group-hover:scale-110 group-hover:opacity-100"><Art kind={arts[i]} /></div>
           <div class="relative"><h3 class="font-display text-3xl font-extrabold md:text-5xl">{a.title}</h3><p class="mt-4 max-w-md leading-relaxed text-white/75">{a.text}</p>
             <span class="mt-6 inline-block text-sm font-medium text-gold underline decoration-gold/40 underline-offset-4 group-hover:decoration-gold">{a.cta}</span></div>
@@ -97,7 +97,7 @@ const jd = 'M70 560 C 70 430, 330 470, 330 340 C 330 220, 90 250, 130 140 C 160 
         <div class="rv mt-8"><Button href="/partnerships">Explore Partnership Opportunities</Button></div></div>
       <div class="rv">
         <div class="flex flex-wrap gap-2" role="tablist">
-          {partners.map((p, i) => <button role="tab" data-tab={i} aria-selected={String(i === 0)} class="rounded-full border border-white/20 px-4 py-2 text-sm transition-colors hover:border-gold aria-[selected=true]:border-gold aria-[selected=true]:bg-gold aria-[selected=true]:text-deep">{p.title}</button>)}
+          {partners.map((p, i) => <button role="tab" data-tab={i} aria-selected={String(i === 0)} class="rounded-full border border-white/20 px-4 py-2.5 text-sm transition-colors hover:border-gold aria-[selected=true]:border-gold aria-[selected=true]:bg-gold aria-[selected=true]:text-deep">{p.title}</button>)}
         </div>
         {partners.map((p, i) => <div data-panel={i} hidden={i !== 0} class="mt-8 border-l-2 border-gold pl-6"><h3 class="font-display text-2xl font-bold">{p.title}</h3><p class="mt-3 leading-relaxed text-white/70">{p.text}</p></div>)}
       </div>

@@ -9,10 +9,10 @@ const l = 'block text-sm font-medium text-brand';
 const c = site.contact;
 ---
 <Base title="Contact Gangchill – Bangladesh" description="Contact Gangchill about product sourcing, B2B supply, partnerships, training and investment inquiries.">
-  <div class="grid min-h-screen lg:grid-cols-[1fr_1.3fr]">
-    <div class="mesh relative overflow-hidden px-8 pb-24 pt-40 text-white md:px-16">
+  <div class="grid min-h-[100svh] lg:grid-cols-[1fr_1.3fr]">
+    <div class="mesh relative overflow-hidden px-8 pb-24 pt-32 md:pt-40 text-white md:px-16">
       <canvas id="flow" class="absolute inset-0 -z-10 h-full w-full"></canvas>
-      <h1 data-split class="font-display text-[clamp(2.5rem,5.5vw,5rem)] font-extrabold leading-none tracking-tight">Let's Start a Conversation.</h1>
+      <h1 data-split class="font-display text-[clamp(2.25rem,5.5vw,5rem)] font-extrabold leading-none tracking-tight">Let's Start a Conversation.</h1>
       <p class="mt-8 leading-relaxed text-white/75">Whether you want to source products, explore a commercial relationship, collaborate on development initiatives or learn more about Gangchill, we would be pleased to hear from you.</p>
       <ul class="mt-8 space-y-2 text-sm text-white/80">
         {c.address && <li>{c.address}</li>}{c.email && <li>{c.email}</li>}{c.phone && <li>{c.phone}</li>}

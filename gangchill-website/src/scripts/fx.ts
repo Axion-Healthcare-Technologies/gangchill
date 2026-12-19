@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 const $ = <T extends Element>(s: string) => document.querySelector<T>(s);
 const all = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
 all('.spot').forEach((el) => el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); }));
@@ -52,19 +53,19 @@ if (!reduce) {
   }
 
   const hs = $<HTMLElement>('#hs'), tr = $<HTMLElement>('#hs-track');
-  if (hs && tr && innerWidth >= 768) {
+  if (hs && tr) gsap.matchMedia().add('(min-width: 768px)', () => {
     const dist = () => tr.scrollWidth - innerWidth;
     gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-  }
+  });
 
   const cv = $<HTMLCanvasElement>('#flow');
   if (cv) {
     const c = cv.getContext('2d')!, m = { x: -999, y: -999 }, P: { x: number; y: number }[] = [];
     let W = 0, H = 0, t = 0;
     const rs = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; };
-    rs(); addEventListener('resize', rs);
-    for (let i = 0; i < 460; i++) P.push({ x: Math.random() * W, y: Math.random() * H });
-    addEventListener('mousemove', (e) => { m.x = e.clientX; m.y = e.clientY + scrollY - cv.getBoundingClientRect().top - scrollY; });
+    let lw = innerWidth; rs(); addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; rs(); } });
+    for (let i = 0; i < (innerWidth < 768 ? 200 : 460); i++) P.push({ x: Math.random() * W, y: Math.random() * H });
+    addEventListener('pointermove', (e) => { m.x = e.clientX; m.y = e.clientY + scrollY - cv.getBoundingClientRect().top - scrollY; });
     const loop = () => {
       t += 0.003; c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.07)'; c.fillRect(0, 0, W, H);
       c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(226,162,74,.6)'; c.beginPath();
