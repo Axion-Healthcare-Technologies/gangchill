@@ -23,7 +23,7 @@ html.js .rv.in{opacity:1;transform:none}
 .marquee{display:flex;width:max-content;animation:mq 36s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--color-brand);box-shadow:0 0 0 3px rgb(17 58 141/.15)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--color-brand)}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 html.fx,html.fx a,html.fx button{cursor:none}
@@ -32,3 +32,4 @@ html.fx,html.fx a,html.fx button{cursor:none}
 .chap.on{opacity:1;transform:none}
 .jn{fill:#081d46;stroke:#fff;stroke-opacity:.4;stroke-width:2;transition:.5s}
 .jn.on{fill:#E2A24A;stroke:#E2A24A;stroke-opacity:1}
+.spot{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,-100%),rgba(226,162,74,.28),transparent 70%)}

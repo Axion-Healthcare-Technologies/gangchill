@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 const $ = <T extends Element>(s: string) => document.querySelector<T>(s);
 const all = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+all('.spot').forEach((el) => el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); }));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!reduce) {
@@ -77,5 +78,9 @@ if (!reduce) {
     };
     loop();
   }
+  all('[data-timeline]').forEach((ol) => {
+    const f = ol.querySelector('.tfill');
+    if (f) gsap.fromTo(f, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: ol, start: 'top 65%', end: 'bottom 70%', scrub: true } });
+  });
   addEventListener('load', () => ScrollTrigger.refresh());
 }
