@@ -2,4 +2,4 @@
 const { href, variant = 'gold' } = Astro.props;
 const v = { gold: 'bg-gold text-brand hover:bg-white', ghost: 'border border-white/40 text-white hover:bg-white/10', brand: 'bg-brand text-white hover:bg-ink' }[variant as 'gold' | 'ghost' | 'brand'];
 ---
-<a href={href} class={`inline-flex items-center rounded-sm px-6 py-3 text-sm font-medium transition-colors ${v}`}><slot /></a>
+<a href={href} data-magnetic class={`inline-flex items-center rounded-sm px-6 py-3 text-sm font-medium transition-colors ${v}`}><slot /></a>

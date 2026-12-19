@@ -4,9 +4,9 @@ const lines = Array.from({ length: 14 }, (_, i) => { const y = i * 34; return `M
 const nodes: [number, number, string][] = [[560, 400, 'Producers'], [800, 270, 'Aggregation'], [1130, 120, 'Markets']];
 ---
 <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
-  {lines.map((d) => <path d={d} fill="none" stroke="#D6A85F" stroke-opacity=".14" />)}
+  {lines.map((d) => <path d={d} fill="none" stroke="#E2A24A" stroke-opacity=".14" />)}
   {route && (<g>
-    <path class="draw" pathLength="1" d="M560 400 C 700 400, 680 270, 800 270 S 1000 120, 1130 120" fill="none" stroke="#D6A85F" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round" />
-    {nodes.map(([x, y, l]) => (<g><circle cx={x} cy={y} r="7" fill="#D6A85F" /><text x={x} y={y + 30} fill="#fff" fill-opacity=".75" font-size="15" text-anchor="middle" font-family="Inter">{l}</text></g>))}
+    <path class="draw" pathLength="1" d="M560 400 C 700 400, 680 270, 800 270 S 1000 120, 1130 120" fill="none" stroke="#E2A24A" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round" />
+    {nodes.map(([x, y, l]) => (<g><circle cx={x} cy={y} r="7" fill="#E2A24A" /><text x={x} y={y + 30} fill="#fff" fill-opacity=".75" font-size="15" text-anchor="middle" font-family="Inter">{l}</text></g>))}
   </g>)}
 </svg>

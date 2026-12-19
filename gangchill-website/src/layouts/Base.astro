@@ -17,6 +17,7 @@ const c = site.contact;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;800&display=swap" rel="stylesheet" />
 </head>
 <body class="font-sans antialiased">
+  <div id="cur" class="pointer-events-none fixed left-0 top-0 z-[70] hidden [@media(pointer:fine)]:block"><span class="block -ml-5 -mt-5 size-10 rounded-full border border-gold transition-transform duration-300"></span></div>
   <div id="bar" class="fixed left-0 top-0 z-[60] h-0.5 w-0 bg-gold"></div>
   <header class="sticky top-0 z-40 border-b border-white/10 bg-deep/75 backdrop-blur-xl">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -52,5 +53,6 @@ const c = site.contact;
     const bar = document.getElementById('bar')!;
     addEventListener('scroll', () => { bar.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100 + '%'; }, { passive: true });
   </script>
+<script>import '../scripts/fx';</script>
 </body>
 </html>
