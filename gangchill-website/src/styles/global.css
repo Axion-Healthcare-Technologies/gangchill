@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @theme {
-  --color-forest:#153B32; --color-gold:#D6A85F; --color-paper:#F5F4EE; --color-ink:#263238;
+  --color-brand:#113a8d; --color-gold:#D6A85F; --color-paper:#F5F4EE; --color-ink:#263238;
   --font-display:"Manrope",ui-sans-serif,system-ui,sans-serif;
   --font-sans:"Inter",ui-sans-serif,system-ui,sans-serif;
 }

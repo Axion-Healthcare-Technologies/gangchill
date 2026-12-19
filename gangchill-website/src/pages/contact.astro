@@ -4,14 +4,14 @@ import { site } from '../data/site';
 const types = ['Product Sourcing', 'Corporate/B2B Inquiry', 'Partnership Opportunity', 'Training & Development', 'Investment Inquiry', 'General Inquiry'];
 const orgTypes = ['Corporate / B2B', 'Development organization / NGO', 'Research or university', 'Government institution', 'Investor / financial institution', 'Technology provider', 'Other'];
 const areas = ['Farmer Capacity Development', 'Fisheries Value Chains', 'Agricultural Innovation', 'Blue Economy', 'Responsible Sourcing', 'Market Access and Supply-Chain Development'];
-const f = 'mt-2 w-full rounded-sm border border-forest/25 bg-white px-4 py-3 text-sm';
-const l = 'block text-sm font-medium text-forest';
+const f = 'mt-2 w-full rounded-sm border border-brand/25 bg-white px-4 py-3 text-sm';
+const l = 'block text-sm font-medium text-brand';
 const c = site.contact;
 ---
 <Base title="Contact Gangchill – Bangladesh" description="Contact Gangchill about product sourcing, B2B supply, partnerships, training and investment inquiries.">
   <div class="mx-auto grid max-w-6xl gap-16 px-6 py-24 lg:grid-cols-[1fr_1.4fr]">
     <div>
-      <h1 class="font-display text-4xl font-extrabold leading-tight text-forest md:text-5xl">Let's Start a Conversation.</h1>
+      <h1 class="font-display text-4xl font-extrabold leading-tight text-brand md:text-5xl">Let's Start a Conversation.</h1>
       <p class="mt-6 leading-relaxed text-ink/75">Whether you want to source products, explore a commercial relationship, collaborate on development initiatives or learn more about Gangchill, we would be pleased to hear from you.</p>
       <ul class="mt-8 space-y-2 text-sm text-ink/80">
         {c.address && <li>{c.address}</li>}{c.email && <li>{c.email}</li>}{c.phone && <li>{c.phone}</li>}
@@ -35,9 +35,9 @@ const c = site.contact;
         </div>
         <label class={`${l} sm:col-span-2`}>Subject<input class={f} name="subject" required /></label>
         <label class={`${l} sm:col-span-2`}>Message<textarea class={f} name="message" rows="5" required></textarea></label>
-        <button class="rounded-sm bg-forest px-6 py-3 text-sm font-medium text-white hover:bg-ink sm:col-span-2 sm:justify-self-start">Send Inquiry</button>
+        <button class="rounded-sm bg-brand px-6 py-3 text-sm font-medium text-white hover:bg-ink sm:col-span-2 sm:justify-self-start">Send Inquiry</button>
       </form>
-      <p id="done" hidden class="border-l-2 border-gold pl-4 leading-relaxed text-forest">Thank you for reaching out to Gangchill. Your inquiry has been submitted successfully. Our team will review your message and get in touch if further discussion is required.</p>
+      <p id="done" hidden class="border-l-2 border-gold pl-4 leading-relaxed text-brand">Thank you for reaching out to Gangchill. Your inquiry has been submitted successfully. Our team will review your message and get in touch if further discussion is required.</p>
     </div>
   </div>
 </Base>

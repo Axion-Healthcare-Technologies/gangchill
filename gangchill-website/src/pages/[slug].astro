@@ -7,7 +7,7 @@ export function getStaticPaths() { return pages.map((p) => ({ params: { slug: p.
 const { page } = Astro.props;
 ---
 <Base title={page.seoTitle} description={page.description}>
-  <header class="relative overflow-hidden bg-forest text-white">
+  <header class="relative overflow-hidden bg-brand text-white">
     <Contours />
     <div class="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
       <h1 class="max-w-4xl font-display text-4xl font-extrabold leading-[1.08] md:text-6xl">{page.headline}</h1>
@@ -15,20 +15,20 @@ const { page } = Astro.props;
     </div>
   </header>
   {page.blocks.map((b) => (
-    <section class="border-b border-forest/10">
+    <section class="border-b border-brand/10">
       <div class="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_2.2fr]">
         <div>
-          <h2 class="font-display text-2xl font-extrabold text-forest md:text-3xl">{b.heading}</h2>
+          <h2 class="font-display text-2xl font-extrabold text-brand md:text-3xl">{b.heading}</h2>
           {b.intro && <p class="mt-4 leading-relaxed text-ink/75">{b.intro}</p>}
         </div>
         <div>
           {b.layout === 'steps' && <ol class="grid gap-8 sm:grid-cols-2">{b.items.map((i, n) => (
-            <li class="border-t-2 border-forest pt-4"><span class="font-display text-2xl font-extrabold text-gold">{n + 1}</span>
-              <h3 class="mt-2 font-display font-bold text-forest">{i.title}</h3>{i.text && <p class="mt-2 text-sm leading-relaxed text-ink/75">{i.text}</p>}</li>))}</ol>}
+            <li class="border-t-2 border-brand pt-4"><span class="font-display text-2xl font-extrabold text-gold">{n + 1}</span>
+              <h3 class="mt-2 font-display font-bold text-brand">{i.title}</h3>{i.text && <p class="mt-2 text-sm leading-relaxed text-ink/75">{i.text}</p>}</li>))}</ol>}
           {b.layout === 'grid' && <div class="grid gap-x-10 gap-y-9 sm:grid-cols-2">{b.items.map((i) => (
-            <div class="border-t border-gold pt-4"><h3 class="font-display font-bold text-forest">{i.title}</h3>{i.text && <p class="mt-2 text-sm leading-relaxed text-ink/75">{i.text}</p>}</div>))}</div>}
-          {b.layout === 'list' && b.items.length > 0 && <dl class="divide-y divide-forest/15 border-y border-forest/15">{b.items.map((i) => (
-            <div class="grid gap-2 py-6 md:grid-cols-[1fr_2fr]"><dt class="font-display font-bold text-forest">{i.title}</dt><dd class="leading-relaxed text-ink/80">{i.text}</dd></div>))}</dl>}
+            <div class="border-t border-gold pt-4"><h3 class="font-display font-bold text-brand">{i.title}</h3>{i.text && <p class="mt-2 text-sm leading-relaxed text-ink/75">{i.text}</p>}</div>))}</div>}
+          {b.layout === 'list' && b.items.length > 0 && <dl class="divide-y divide-brand/15 border-y border-brand/15">{b.items.map((i) => (
+            <div class="grid gap-2 py-6 md:grid-cols-[1fr_2fr]"><dt class="font-display font-bold text-brand">{i.title}</dt><dd class="leading-relaxed text-ink/80">{i.text}</dd></div>))}</dl>}
           {b.note && <p class="mt-8 border-l-2 border-gold pl-4 text-sm leading-relaxed text-ink/70">{b.note}</p>}
         </div>
       </div>
