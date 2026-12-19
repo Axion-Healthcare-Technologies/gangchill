@@ -1,0 +1,14 @@
+---
+const { kind } = Astro.props;
+const rows = Array.from({ length: 11 }, (_, i) => `M${-200 + i * 110} 400 L300 120`);
+const waves = Array.from({ length: 12 }, (_, i) => { const y = 110 + i * 20; return `M-20 ${y} Q 55 ${y - 34}, 130 ${y} T 280 ${y} T 430 ${y} T 620 ${y}`; });
+const pts: [number, number][] = [[90,120],[250,90],[430,140],[520,70],[160,240],[330,230],[480,260],[60,330],[260,350],[440,350]];
+const links = [[0,1],[1,2],[2,3],[0,4],[1,5],[2,5],[2,6],[4,5],[5,6],[4,7],[4,8],[5,8],[6,9],[8,9]];
+---
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" class="h-full w-full" aria-hidden="true" fill="none">
+  {kind === 'field' && rows.map((d) => <path d={d} stroke="#fff" stroke-opacity=".22" />)}
+  {kind === 'field' && [150, 190, 240, 300].map((y) => <path d={`M0 ${y} Q300 ${y - 50} 600 ${y}`} stroke="#D6A85F" stroke-opacity=".5" />)}
+  {kind === 'wave' && waves.map((d, i) => <path d={d} stroke={i % 4 === 0 ? '#D6A85F' : '#fff'} stroke-opacity={i % 4 === 0 ? 0.6 : 0.2} />)}
+  {kind === 'net' && links.map(([a, b]) => <line x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} stroke="#fff" stroke-opacity=".25" />)}
+  {kind === 'net' && pts.map(([x, y], i) => <circle cx={x} cy={y} r={i % 3 === 0 ? 7 : 4} fill={i % 3 === 0 ? '#D6A85F' : '#fff'} fill-opacity={i % 3 === 0 ? 1 : 0.5} />)}
+</svg>

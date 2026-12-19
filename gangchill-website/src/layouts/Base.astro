@@ -11,13 +11,14 @@ const c = site.contact;
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>{title}</title><meta name="description" content={description} />
+  <script is:inline>document.documentElement.classList.add('js')</script><title>{title}</title><meta name="description" content={description} />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;800&display=swap" rel="stylesheet" />
 </head>
 <body class="font-sans antialiased">
-  <header class="sticky top-0 z-30 bg-brand">
+  <div id="bar" class="fixed left-0 top-0 z-[60] h-0.5 w-0 bg-gold"></div>
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-deep/75 backdrop-blur-xl">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
       <a href="/" aria-label="Gangchill home"><img src="/logo.png" alt="Gangchill – connecting farms, corporate trade" class="h-10 w-auto" /></a>
       <nav class="hidden items-center gap-7 text-sm md:flex" aria-label="Main">
@@ -45,5 +46,11 @@ const c = site.contact;
     </div>
     <p class="border-t border-white/10 py-6 text-center text-xs">© {new Date().getFullYear()} Gangchill. Bangladesh.</p>
   </footer>
+<script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    const bar = document.getElementById('bar')!;
+    addEventListener('scroll', () => { bar.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100 + '%'; }, { passive: true });
+  </script>
 </body>
 </html>

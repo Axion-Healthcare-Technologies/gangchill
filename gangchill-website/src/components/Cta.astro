@@ -2,9 +2,9 @@
 import Button from './Button.astro';
 const { heading, text, primary, secondary } = Astro.props;
 ---
-<section class="bg-brand text-white">
+<section class="mesh overflow-hidden text-white">
   <div class="mx-auto max-w-6xl px-6 py-24">
-    <h2 class="max-w-3xl font-display text-3xl font-extrabold leading-tight md:text-5xl">{heading}</h2>
+    <h2 class="max-w-3xl font-display text-3xl font-extrabold leading-tight md:text-7xl">{heading}</h2>
     {text && <p class="mt-5 max-w-2xl leading-relaxed text-white/75">{text}</p>}
     <div class="mt-9 flex flex-wrap gap-3">
       <Button href={primary.href}>{primary.label}</Button>
