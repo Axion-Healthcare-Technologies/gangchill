@@ -39,3 +39,6 @@ body{overflow-x:clip}html{-webkit-text-size-adjust:100%}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 [data-panel]:not([hidden]){animation:fade .5s both}
+html{scroll-padding-top:6rem}
+input:user-invalid,textarea:user-invalid,select:user-invalid{border-color:#b42318}
+.tick{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s .1s ease-out forwards}
