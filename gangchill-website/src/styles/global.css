@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@theme {
+  --color-forest:#153B32; --color-gold:#D6A85F; --color-paper:#F5F4EE; --color-ink:#263238;
+  --font-display:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  --font-sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--color-paper);color:var(--color-ink)}
+:focus-visible{outline:2px solid var(--color-gold);outline-offset:3px}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s .4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
