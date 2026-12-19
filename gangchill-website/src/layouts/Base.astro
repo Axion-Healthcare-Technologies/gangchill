@@ -18,28 +18,25 @@ const c = site.contact;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;800&display=swap" rel="stylesheet" />
 </head>
 <body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-gold focus:px-4 focus:py-2 focus:text-deep">Skip to content</a>
   <div id="cur" class="pointer-events-none fixed left-0 top-0 z-[70] hidden [@media(pointer:fine)]:block"><span class="block -ml-5 -mt-5 size-10 rounded-full border border-gold transition-transform duration-300"></span></div>
   <div id="bar" class="fixed left-0 top-0 z-[60] h-0.5 w-0 bg-gold"></div>
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-deep/75 backdrop-blur-xl">
+  <header id="top" class="sticky top-0 z-40 border-b border-white/10 bg-deep/75 backdrop-blur-xl transition-transform duration-500">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
       <a href="/" aria-label="Gangchill home"><img src="/logo.png" alt="Gangchill – connecting farms, corporate trade" class="h-10 w-auto" /></a>
       <nav class="hidden items-center gap-7 text-sm md:flex" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined} class="py-1 text-white/80 hover:text-white aria-[current=page]:border-b-2 aria-[current=page]:border-gold aria-[current=page]:text-white">{n.label}</a>)}
       </nav>
       <div class="hidden md:block"><Button href={partnerHref}>Partner With Us</Button></div>
-      <details class="group md:hidden">
-        <summary class="grid size-11 cursor-pointer list-none place-items-center text-white [&::-webkit-details-marker]:hidden" aria-label="Toggle menu">
-          <svg class="group-open:hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16" /></svg>
-          <svg class="hidden group-open:block" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </summary>
-        <div class="absolute inset-x-0 top-full flex max-h-[calc(100svh-4.5rem)] flex-col gap-1 overflow-auto border-t border-white/10 bg-deep/95 px-6 py-6 backdrop-blur-xl">
-          {nav.map((n) => <a href={n.href} class={`py-3 font-display text-3xl font-extrabold ${path === n.href ? 'text-gold' : 'text-white'}`}>{n.label}</a>)}
-          <div class="mt-4"><Button href={partnerHref}>Partner With Us</Button></div>
+      <details class="relative md:hidden">
+        <summary class="cursor-pointer list-none text-sm font-medium text-white">Menu</summary>
+        <div class="absolute right-0 mt-3 flex w-56 flex-col gap-3 border border-white/15 bg-brand p-5 text-sm shadow-lg">
+          {nav.map((n) => <a href={n.href} class="text-white">{n.label}</a>)}
         </div>
       </details>
     </div>
   </header>
-  <main><slot /></main>
+  <main id="main"><slot /></main>
   <footer class="bg-[#081d46] text-white/75">
     <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-3">
       <div><img src="/logo.png" alt="Gangchill" class="h-10 w-auto" /><p class="mt-3 max-w-xs text-sm leading-relaxed">{site.tagline}</p></div>

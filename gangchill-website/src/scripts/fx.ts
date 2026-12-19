@@ -5,8 +5,19 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 const $ = <T extends Element>(s: string) => document.querySelector<T>(s);
 const all = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
-all('.spot').forEach((el) => el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); }));
+all('.spot').forEach((el) => ['pointermove', 'pointerdown'].forEach((t) => el.addEventListener(t, (e) => { const r = el.getBoundingClientRect(), p = e as PointerEvent; el.style.setProperty('--mx', `${p.clientX - r.left}px`); el.style.setProperty('--my', `${p.clientY - r.top}px`); })));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const acc = all('[data-acc]');
+const openAcc = (el: HTMLElement) => acc.forEach((a) => { const o = a === el; a.dataset.open = String(o); a.querySelector('[data-acc-btn]')?.setAttribute('aria-expanded', String(o)); });
+acc.forEach((a) => { a.addEventListener('click', () => openAcc(a)); a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openAcc(a); }); });
+const hd = $<HTMLElement>('#top'); let ly = 0;
+addEventListener('scroll', () => { const y = scrollY; if (hd) hd.style.transform = y > ly && y > 200 && !hd.querySelector('details[open]') ? 'translateY(-100%)' : ''; ly = y; }, { passive: true });
+if (!reduce) addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse') return;
+  const r = document.createElement('span'); r.className = 'pointer-events-none fixed z-[65] -ml-8 -mt-8 size-16 rounded-full border-2 border-gold';
+  r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.append(r);
+  gsap.fromTo(r, { scale: 0.2, opacity: 0.9 }, { scale: 2.6, opacity: 0, duration: 0.8, ease: 'expo.out', onComplete: () => r.remove() });
+});
 
 if (!reduce) {
   const lenis = new Lenis({ lerp: 0.075 });
@@ -36,6 +47,7 @@ if (!reduce) {
     gsap.to(el.querySelectorAll('.w'), { opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   });
 
+  all('[data-parallax]').forEach((el) => gsap.to(el, { y: () => -parseFloat(el.dataset.parallax!) * 120, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } }));
   const J = $<HTMLElement>('#journey');
   if (J) {
     const path = J.querySelector<SVGPathElement>('#jpath')!, dot = J.querySelector<SVGCircleElement>('#jdot')!;
@@ -61,17 +73,18 @@ if (!reduce) {
   const cv = $<HTMLCanvasElement>('#flow');
   if (cv) {
     const c = cv.getContext('2d')!, m = { x: -999, y: -999 }, P: { x: number; y: number }[] = [];
-    let W = 0, H = 0, t = 0;
+    let W = 0, H = 0, t = 0, boost = 0, ly2 = scrollY;
+    addEventListener('scroll', () => { boost = Math.min(4, boost + Math.abs(scrollY - ly2) * 0.06); ly2 = scrollY; }, { passive: true });
     const rs = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; };
     let lw = innerWidth; rs(); addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; rs(); } });
     for (let i = 0; i < (innerWidth < 768 ? 200 : 460); i++) P.push({ x: Math.random() * W, y: Math.random() * H });
     addEventListener('pointermove', (e) => { m.x = e.clientX; m.y = e.clientY + scrollY - cv.getBoundingClientRect().top - scrollY; });
     const loop = () => {
-      t += 0.003; c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.07)'; c.fillRect(0, 0, W, H);
+      t += 0.003 + boost * 0.002; boost *= 0.94; c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.07)'; c.fillRect(0, 0, W, H);
       c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(226,162,74,.6)'; c.beginPath();
       for (const p of P) {
         const a = Math.sin(p.x * 0.003 + t) * 2 + Math.cos(p.y * 0.004 - t) * 2, dx = p.x - m.x, dy = p.y - m.y, d = Math.hypot(dx, dy) || 1, k = d < 200 ? (1 - d / 200) * 3.5 : 0;
-        const nx = p.x + Math.cos(a) * 1.7 + (dx / d) * k, ny = p.y + Math.sin(a) * 1.7 + (dy / d) * k;
+        const nx = p.x + Math.cos(a) * (1.7 + boost) + (dx / d) * k, ny = p.y + Math.sin(a) * (1.7 + boost) + (dy / d) * k;
         c.moveTo(p.x, p.y); c.lineTo(nx, ny); p.x = nx; p.y = ny;
         if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) { p.x = Math.random() * W; p.y = Math.random() * H; }
       }

@@ -15,7 +15,7 @@ const nk = seq[seq.indexOf(page.slug) + 1];
     <canvas id="flow" class="absolute inset-0 -z-10 h-full w-full"></canvas>
     <div class="pointer-events-none absolute -right-24 top-1/2 hidden h-[34rem] w-[42rem] -translate-y-1/2 animate-[float_14s_ease-in-out_infinite_alternate] opacity-40 lg:block"><Art kind={kinds[page.slug]} /></div>
     <div class="relative mx-auto flex min-h-[80svh] max-w-6xl flex-col justify-center px-6 pb-24 pt-36">
-      <h1 data-split class="max-w-4xl font-display text-[clamp(2.25rem,6.5vw,6rem)] font-extrabold leading-none tracking-tight">{page.headline}</h1>
+      <h1 data-split data-parallax="0.6" class="max-w-4xl font-display text-[clamp(2.25rem,6.5vw,6rem)] font-extrabold leading-none tracking-tight">{page.headline}</h1>
       <p class="rv mt-8 max-w-2xl text-lg leading-relaxed text-white/75" style="--d:.7s">{page.lead}</p>
     </div>
   </header>

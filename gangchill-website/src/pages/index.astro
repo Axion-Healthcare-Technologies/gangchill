@@ -16,7 +16,7 @@ const jd = 'M70 560 C 70 430, 330 470, 330 340 C 330 220, 90 250, 130 140 C 160 
   <section class="mesh relative min-h-[100svh] overflow-hidden text-white">
     <canvas id="flow" class="absolute inset-0 h-full w-full"></canvas>
     <div class={`relative flex min-h-[100svh] flex-col justify-center pb-36 pt-32 ${wrap}`}>
-      <h1 data-split class="max-w-5xl font-display text-[clamp(2.5rem,8.5vw,8rem)] font-extrabold leading-[.95] tracking-tight">Connecting Producers to Markets. Building Sustainable Value Chains.</h1>
+      <h1 data-split data-parallax="0.6" class="max-w-5xl font-display text-[clamp(2.5rem,8.5vw,8rem)] font-extrabold leading-[.95] tracking-tight">Connecting Producers to Markets. Building Sustainable Value Chains.</h1>
       <p class="rv mt-8 max-w-xl text-lg leading-relaxed text-white/75" style="--d:.9s">Gangchill is a Bangladesh-based agribusiness enterprise strengthening agricultural and fisheries value chains through market connectivity, responsible sourcing and business-driven solutions.</p>
       <div class="rv mt-10 flex flex-wrap gap-3" style="--d:1.05s"><Button href="/what-we-do">Explore Our Business</Button><Button href={partnerHref} variant="ghost">Partner With Us</Button></div>
     </div>
@@ -55,16 +55,21 @@ const jd = 'M70 560 C 70 430, 330 470, 330 340 C 330 220, 90 250, 130 140 C 160 
     </div>
   </section>
 
-  <section id="hs" class="overflow-hidden bg-paper md:h-screen">
-    <div id="hs-track" class="flex flex-col gap-6 px-6 py-24 md:h-full md:flex-row md:items-center md:gap-8 md:px-[8vw] md:py-0">
-      <div class="shrink-0 md:w-[34vw]"><h2 class={h2}>Where We Create Value</h2><p class="mt-6 hidden text-ink/60 md:block">Keep scrolling</p></div>
-      {areas.map((a, i) => (
-        <a href={a.href} class="group relative flex min-h-[28rem] shrink-0 flex-col justify-end overflow-hidden bg-gradient-to-b from-brand to-deep p-7 text-white md:h-[70vh] md:p-10 md:w-[42vw]">
-          <div class="absolute inset-0 opacity-70 transition duration-[1500ms] group-hover:scale-110 group-hover:opacity-100"><Art kind={arts[i]} /></div>
-          <div class="relative"><h3 class="font-display text-3xl font-extrabold md:text-5xl">{a.title}</h3><p class="mt-4 max-w-md leading-relaxed text-white/75">{a.text}</p>
-            <span class="mt-6 inline-block text-sm font-medium text-gold underline decoration-gold/40 underline-offset-4 group-hover:decoration-gold">{a.cta}</span></div>
-        </a>
-      ))}
+  <section class="bg-paper py-28">
+    <div class={wrap}>
+      <h2 class={`rv ${h2}`}>Where We Create Value</h2>
+      <p class="rv mt-4 text-sm text-ink/60"><span class="md:hidden">Tap a panel to explore.</span><span class="hidden md:inline">Hover a panel to explore.</span></p>
+      <div class="mt-12 flex flex-col gap-3 md:h-[34rem] md:flex-row">
+        {areas.map((a, i) => (
+          <article data-acc data-open={String(i === 0)} class="group relative h-28 cursor-pointer overflow-hidden bg-gradient-to-b from-brand to-deep text-white transition-[height,flex-grow] duration-[800ms] ease-[cubic-bezier(.2,.8,.2,1)] data-[open=true]:h-[30rem] md:h-auto! md:flex-1 md:data-[open=true]:flex-[3.4]">
+            <div class="absolute inset-0 opacity-40 transition duration-[1200ms] group-data-[open=true]:scale-110 group-data-[open=true]:opacity-100"><Art kind={arts[i]} /></div>
+            <div class="absolute inset-x-0 bottom-0 flex flex-col p-6 md:p-8">
+              <button type="button" data-acc-btn aria-expanded={String(i === 0)} class="text-left font-display text-xl font-extrabold transition-all group-data-[open=true]:text-3xl md:text-2xl md:group-data-[open=true]:text-4xl">{a.title}</button>
+              <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-700 group-data-[open=true]:grid-rows-[1fr]"><div class="overflow-hidden"><p class="mt-4 max-w-md leading-relaxed text-white/75">{a.text}</p><a href={a.href} class="mt-6 inline-block text-sm font-medium text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">{a.cta}</a></div></div>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
